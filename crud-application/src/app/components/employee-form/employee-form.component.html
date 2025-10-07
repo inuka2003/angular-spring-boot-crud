@@ -1,0 +1,104 @@
+<mat-card style="padding:20px;">
+  <h2>{{ model.id ? 'Edit Employee' : 'Add New Employee' }}</h2>
+
+  <form #employeeForm="ngForm" (ngSubmit)="onSubmit()">
+    <div style="display:flex; flex-wrap:wrap; gap:16px;">
+
+      <mat-form-field appearance="outline" style="flex:1 1 45%;">
+        <mat-label>First Name</mat-label>
+        <input matInput
+               [(ngModel)]="model.firstName"
+               name="firstName"
+               #firstName="ngModel"
+               required
+               pattern="^[A-Za-z]+$">
+        <mat-error *ngIf="firstName.hasError('required')">
+          First name is required
+        </mat-error>
+
+        <mat-error *ngIf="firstName.hasError('pattern')">
+          First name must contain letters only
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" style="flex:1 1 45%;">
+        <mat-label>Last Name</mat-label>
+        <input matInput
+               [(ngModel)]="model.lastName"
+               name="lastName"
+               #lastName="ngModel"
+               required
+               pattern="^[A-Za-z]+$">
+        <mat-error *ngIf="lastName.hasError('required')">
+          Last name is required
+        </mat-error>
+        <mat-error *ngIf="lastName.hasError('pattern')">
+          Last name must contain letters only
+        </mat-error>
+      </mat-form-field>
+
+
+      <mat-form-field appearance="outline" style="flex:1 1 45%;">
+        <mat-label>NIC</mat-label>
+        <input matInput
+               [(ngModel)]="model.nic"
+               name="nic"
+               #nic="ngModel"
+               required
+               pattern="^([0-9]{12}|[0-9]{9}[Vv])$">
+        <mat-error *ngIf="nic.invalid && (nic.dirty || nic.touched)">
+          NIC must contain exactly 12 numbers or 9 digits followed by 'V'
+        </mat-error>
+      </mat-form-field>
+
+
+      <mat-form-field appearance="outline" style="flex:1 1 45%;">
+        <mat-label>Email</mat-label>
+        <input matInput
+               [(ngModel)]="model.email"
+               name="email"
+               #email="ngModel"
+               pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$">
+        <mat-error *ngIf="email.invalid && (email.dirty || email.touched)">
+          Enter a valid email address
+        </mat-error>
+      </mat-form-field>
+
+
+      <mat-form-field appearance="outline" style="flex:1 1 45%;">
+        <mat-label>Address</mat-label>
+        <input matInput
+               [(ngModel)]="model.address"
+               name="address">
+      </mat-form-field>
+
+
+      <mat-form-field appearance="outline" style="flex:1 1 45%;">
+        <mat-label>City</mat-label>
+        <input matInput
+               [(ngModel)]="model.city"
+               name="city">
+      </mat-form-field>
+
+
+      <mat-form-field appearance="outline" style="flex:1 1 45%;">
+        <mat-label>Mobile No</mat-label>
+        <input matInput
+               [(ngModel)]="model.mobileNo"
+               name="mobileNo"
+               #mobile="ngModel"
+               pattern="^[0-9]{10}$">
+        <mat-error *ngIf="mobile.invalid && (mobile.dirty || mobile.touched)">
+          Mobile number must contain exactly 10 digits
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div style="margin-top:20px; display:flex; gap:12px; justify-content:flex-end;">
+      <button mat-raised-button color="primary" type="submit" [disabled]="employeeForm.invalid">
+        {{ model.id ? 'Update' : 'Save' }}
+      </button>
+      <button mat-raised-button color="warn" type="button" (click)="onCancelClick()">Cancel</button>
+    </div>
+  </form>
+</mat-card>
